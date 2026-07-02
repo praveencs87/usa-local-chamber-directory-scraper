@@ -1,0 +1,30 @@
+{
+    "title": "USA Local Chamber Directory Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Chamber Directory URLs",
+            "type": "array",
+            "description": "List of US Chamber of Commerce directory URLs to scrape (e.g., https://business.seattlechamber.com/list/)",
+            "editor": "requestListSources",
+            "default": [{"url": "https://business.seattlechamber.com/list/"}],
+            "prefill": [{"url": "https://business.seattlechamber.com/list/"}]
+        },
+        "maxLeads": {
+            "title": "Maximum Leads",
+            "type": "integer",
+            "description": "Maximum number of business leads to extract across all URLs.",
+            "default": 100,
+            "minimum": 1
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Residential Proxy (US targeted) is required.",
+            "prefill": { "useApifyProxy": true },
+            "editor": "proxy"
+        }
+    },
+    "required": ["startUrls"]
+}
