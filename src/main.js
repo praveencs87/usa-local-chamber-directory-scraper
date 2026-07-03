@@ -1,3 +1,4 @@
+import { armKillSwitch, disarmKillSwitch } from './utils/timeoutManager.js';
 import { Actor, log } from 'apify';
 import { PlaywrightCrawler } from 'crawlee';
 
@@ -109,7 +110,9 @@ try {
     const urls = Array.isArray(startUrls) ? startUrls.map(u => u.url) : [];
     if(urls.length > 0) {
          await crawler.addRequests(urls.map(url => ({ url })));
-         await crawler.run();
+         armKillSwitch(crawler);
+    await crawler.run();
+    disarmKillSwitch();
     } else {
          log.error('No valid startUrls provided.');
     }
