@@ -1,36 +1,39 @@
 {
-    "actorSpecification": 1,
-    "name": "usa-local-chamber-directory-scraper",
-    "title": "USA Chamber of Commerce Business Scraper",
-    "description": "Extract verified local businesses from US Chamber of Commerce directories. High-trust B2B leads.",
-    "version": "1.0",
-    "input": "./input_schema.json",
-    "dockerfile": "./Dockerfile",
-    "minMemoryMbytes": 1024,
-    "maxMemoryMbytes": 4096,
-    "pricingModel": "PAY_PER_EVENT",
-    "pricingEvents": [
-        {
-            "eventName": "apify-actor-start",
-            "pricePerEvent": 0.25,
-            "description": "Base fee for starting the crawler (Playwright overhead)"
-        },
-        {
-            "eventName": "lead-extracted",
-            "pricePerEvent": 0.0025,
-            "description": "Charged per US business lead successfully extracted ($2.50 per 1k leads)"
-        }
-    ],
-    "isPublic": true,
-    "seoTitle": "USA Chamber of Commerce Business Scraper | Local Directory Extractor",
-    "seoDescription": "Scrape verified member businesses from hundreds of local US Chamber of Commerce directories. Extract direct contact names, phone numbers, and websites.",
-    "categories": [
-        "LEAD_GENERATION",
-        "BUSINESS"
-    ],
-    "defaultRunOptions": {
-        "build": "latest",
-        "timeoutSecs": 1800,
-        "memoryMbytes": 4096
+  "actorSpecification": 1,
+  "name": "usa-local-chamber-directory-scraper",
+  "title": "USA Chamber of Commerce Business Scraper",
+  "description": "Extract verified local businesses from US Chamber of Commerce directories. High-trust B2B leads.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "minMemoryMbytes": 1024,
+  "maxMemoryMbytes": 4096,
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingEvents": [
+    {
+      "eventName": "apify-actor-start",
+      "pricePerEvent": 0.25,
+      "description": "Base fee for starting the crawler (Playwright overhead)"
+    },
+    {
+      "eventName": "lead-extracted",
+      "pricePerEvent": 0.0025,
+      "description": "Charged per US business lead successfully extracted ($2.50 per 1k leads)"
     }
+  ],
+  "isPublic": true,
+  "seoTitle": "USA Chamber of Commerce Business Scraper | Local Directory Extractor",
+  "seoDescription": "Scrape verified member businesses from hundreds of local US Chamber of Commerce directories. Extract direct contact names, phone numbers, and websites.",
+  "categories": [
+    "LEAD_GENERATION",
+    "BUSINESS"
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 1800,
+    "memoryMbytes": 4096
+  },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
 }
